@@ -11,7 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Tamu / sesi habis → halaman login SIPEKA (route bernama 'sipeka.login', bukan 'login').
+        // Panel /admin tetap memakai halaman login Filament sendiri.
+        $middleware->redirectGuestsTo(fn () => route('sipeka.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

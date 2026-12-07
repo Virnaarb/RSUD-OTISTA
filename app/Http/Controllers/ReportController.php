@@ -155,11 +155,14 @@ class ReportController extends Controller
         $pdf = Pdf::loadView('pdf.unified-report', compact(
             'complaints', 'statistics', 'filters', 'logoKab', 'logoRsud', 'sourceOptions'
         ))
-            ->setPaper('a4', 'landscape')
+            ->setPaper('a4', 'portrait')
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 
-        return $pdf->download('Laporan-Keluhan-' . now()->format('Ymd-His') . '.pdf');
+        $filename = 'Laporan-Keluhan-' . now()->format('Ymd-His') . '.pdf';
+
+        // ?preview=1 (tombol "Cetak") → tampil di browser; tanpa itu → langsung unduh
+        return $request->boolean('preview') ? $pdf->stream($filename) : $pdf->download($filename);
     }
 
     public function exportUnifiedExcel(Request $request)

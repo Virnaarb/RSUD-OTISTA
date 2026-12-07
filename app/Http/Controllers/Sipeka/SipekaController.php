@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Complaint;
 use App\Models\ComplaintStatusHistory;
 use App\Models\Department;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -66,6 +67,30 @@ class SipekaController extends Controller
     // ==================== DASHBOARD ====================
 
     public function dashboard()
+    {
+        return view('sipeka.dashboard', $this->dashboardData());
+    }
+
+    /**
+     * Cetak Dashboard sebagai PDF A4 portrait (dibuka di tab baru untuk dilihat/disimpan).
+     */
+    public function dashboardPrint()
+    {
+        $data = $this->dashboardData();
+        $data['sourceOptions'] = Complaint::sourceOptions();
+        $data['printedBy']     = Auth::user()->name;
+        $data['logoKab']       = $this->getLogoBase64('logo-kabupaten-bandung.png');
+        $data['logoRsud']      = $this->getLogoBase64('logo-rsud.png');
+
+        $pdf = Pdf::loadView('pdf.dashboard', $data)
+            ->setPaper('a4', 'portrait')
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('defaultFont', 'Arial');
+
+        return $pdf->stream('Dashboard-SIPEKA-' . $data['period'] . '-' . now()->format('Ymd-His') . '.pdf');
+    }
+
+    private function dashboardData(): array
     {
         $user        = Auth::user();
         $period      = session('active_period', date('Y'));
@@ -135,7 +160,7 @@ class SipekaController extends Controller
             $monthlyData[$m] = (clone $query)->whereMonth('created_at', $m)->count();
         }
 
-        return view('sipeka.dashboard', compact('stats', 'recentComplaints', 'period', 'newComplaints', 'monthlyData', 'departmentStats'));
+        return compact('stats', 'recentComplaints', 'period', 'newComplaints', 'monthlyData', 'departmentStats');
     }
 
     // ==================== COMPLAINTS ====================
@@ -475,6 +500,20 @@ class SipekaController extends Controller
     }
 
     // ==================== HELPERS ====================
+
+    /**
+     * Ambil logo dari public/images sebagai base64 (untuk DomPDF).
+     */
+    private function getLogoBase64(string $filename): ?string
+    {
+        $path = public_path('images/' . $filename);
+        if (file_exists($path) && filesize($path) > 100) {
+            $ext  = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+            $mime = $ext === 'png' ? 'image/png' : 'image/jpeg';
+            return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($path));
+        }
+        return null;
+    }
 
     private function getComplaintQuery($user)
     {
