@@ -32,12 +32,12 @@
     <div style="font-size:10px; color:#888;">Dicetak: {{ now()->format('d F Y H:i') }} oleh {{ Auth::user()->name }}</div>
 </div>
 
-{{-- Tombol Cetak --}}
+{{-- Tombol Cetak: buka PDF A4 di tab baru (lihat dulu, lalu simpan/cetak) --}}
 <div class="flex justify-end mb-4 no-print">
-    <button onclick="window.print()"
-            class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition">
+    <a href="{{ route('sipeka.dashboard.print') }}" target="_blank" rel="noopener"
+       class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition">
         <i class="fas fa-print"></i> Cetak Dashboard
-    </button>
+    </a>
 </div>
 
 {{-- Notifikasi keluhan baru hari ini --}}

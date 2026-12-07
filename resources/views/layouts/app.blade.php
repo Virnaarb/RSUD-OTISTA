@@ -26,6 +26,19 @@
             background: rgba(255,255,255,0.15);
             border-left: 3px solid #fff;
         }
+
+        /* Cetak (Ctrl+P): tanpa sidebar/top bar, tanpa area scroll, kertas A4 portrait */
+        @media print {
+            @page { size: A4 portrait; margin: 15mm 20mm; }
+            body { background: #fff !important; }
+            .app-sidebar, .app-topbar { display: none !important; }
+            .app-shell, .app-content, .app-main {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .app-main { padding: 0 !important; background: #fff !important; }
+        }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen">
@@ -43,9 +56,9 @@
             ->count();
     @endphp
     <!-- Layout dengan Sidebar untuk user yang login -->
-    <div class="flex h-screen overflow-hidden">
+    <div class="app-shell flex h-screen overflow-hidden">
         <!-- Sidebar — fixed, tidak ikut scroll -->
-        <div class="w-64 gradient-header text-white flex flex-col flex-shrink-0 h-screen overflow-y-auto shadow-xl z-20">
+        <div class="app-sidebar w-64 gradient-header text-white flex flex-col flex-shrink-0 h-screen overflow-y-auto shadow-xl z-20">
             <!-- Logo & Brand -->
             <div class="p-5 border-b border-blue-700">
                 <div class="flex items-center gap-3">
@@ -166,9 +179,9 @@
         </div>
 
         <!-- Main Content — punya scroll sendiri, header tidak ikut -->
-        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <div class="app-content flex-1 flex flex-col min-w-0 overflow-hidden">
             <!-- Top Bar — sticky di dalam area konten -->
-            <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between flex-shrink-0 z-10">
+            <header class="app-topbar bg-white shadow-sm px-6 py-4 flex items-center justify-between flex-shrink-0 z-10">
                 <div class="min-w-0">
                     <h1 class="text-lg font-semibold text-gray-800 truncate">@yield('page-title', 'Dashboard')</h1>
                     <p class="text-xs text-gray-500 truncate">@yield('page-subtitle', 'Sistem Pelaporan Keluhan Pelanggan')</p>
@@ -258,7 +271,7 @@
             </header>
 
             <!-- Page Content — area scroll utama -->
-            <main class="flex-1 overflow-y-auto p-6 bg-gray-100">
+            <main class="app-main flex-1 overflow-y-auto p-6 bg-gray-100">
                 @if(session('success'))
                 <div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg flex items-center gap-2">
                     <i class="fas fa-check-circle"></i>

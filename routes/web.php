@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [SipekaController::class, 'dashboard'])->name('sipeka.dashboard');
+    Route::get('/dashboard/cetak', [SipekaController::class, 'dashboardPrint'])->name('sipeka.dashboard.print');
 
     // Complaints CRUD
     Route::get('/keluhan', [SipekaController::class, 'index'])->name('sipeka.complaints.index');

@@ -165,10 +165,11 @@
        class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition">
         <i class="fas fa-file-pdf"></i> Export PDF
     </a>
-    <button onclick="window.print()"
-            class="bg-gray-600 hover:bg-gray-700 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition">
+    <a href="{{ route('sipeka.reports.export.pdf', array_merge(request()->query(), ['preview' => 1])) }}"
+       target="_blank" rel="noopener"
+       class="bg-gray-600 hover:bg-gray-700 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition">
         <i class="fas fa-print"></i> Cetak
-    </button>
+    </a>
     <span class="text-sm text-gray-500 ml-2">{{ $complaints->count() }} data ditemukan</span>
 </div>
 @endif

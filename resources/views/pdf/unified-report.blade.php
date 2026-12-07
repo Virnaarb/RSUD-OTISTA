@@ -4,12 +4,9 @@
     <meta charset="utf-8">
     <title>Laporan Keluhan SIPEKA</title>
     <style>
-        @page { margin: 20px; size: A4 landscape; }
+        /* A4 portrait: atas 15mm, kanan 20mm, bawah 15mm, kiri 20mm */
+        @page { margin: 15mm 20mm 15mm 20mm; size: A4 portrait; }
         body { font-family: Arial, sans-serif; font-size: 9px; line-height: 1.4; margin: 0; padding: 0; color: #222; }
-        .kop { display: table; width: 100%; margin-bottom: 10px; border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; }
-        .kop-logo { display: table-cell; width: 55px; vertical-align: middle; text-align: center; }
-        .kop-text { display: table-cell; vertical-align: middle; padding-left: 12px; }
-        .kop-logo-right { display: table-cell; width: 55px; vertical-align: middle; text-align: right; }
         h1 { font-size: 13px; font-weight: bold; text-align: center; text-transform: uppercase; color: #1e3a5f; margin: 10px 0 4px 0; }
         .subtitle { font-size: 10px; text-align: center; color: #555; margin-bottom: 14px; }
         .filter-info { background: #f0f4ff; border: 1px solid #c7d2fe; padding: 6px 10px; margin-bottom: 12px; font-size: 8px; }
@@ -20,9 +17,11 @@
         .stat-label { font-size: 8px; color: #666; margin-top: 2px; }
         .section-title { font-size: 11px; font-weight: bold; color: #1e3a5f; margin: 14px 0 6px 0; border-bottom: 1px solid #1e3a5f; padding-bottom: 3px; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 8px; }
-        table th { background: #1e3a5f; color: white; padding: 5px 6px; text-align: left; font-weight: bold; }
-        table td { border-bottom: 1px solid #e5e7eb; padding: 5px 6px; vertical-align: top; }
+        table th { background: #1e3a5f; color: white; padding: 5px 4px; text-align: left; font-weight: bold; }
+        table td { border-bottom: 1px solid #e5e7eb; padding: 4px 4px; vertical-align: top; word-wrap: break-word; }
         tr:nth-child(even) td { background: #f9fafb; }
+        .kop-wrap table { margin-bottom: 0; }
+        .kop-wrap table td { border-bottom: none; background: none; }
         .badge { padding: 2px 5px; border-radius: 8px; font-size: 7px; font-weight: bold; white-space: nowrap; }
         .badge-pending { background: #fef3c7; color: #92400e; }
         .badge-in_progress { background: #dbeafe; color: #1e40af; }
@@ -35,24 +34,8 @@
 </head>
 <body>
 
-{{-- KOP SURAT --}}
-<div class="kop">
-    <div class="kop-logo">
-        @if(!empty($logoKab))
-        <img src="{{ $logoKab }}" style="width:48px; height:48px; object-fit:contain;">
-        @endif
-    </div>
-    <div class="kop-text">
-        <div style="font-size:8px; color:#555;">PEMERINTAH KABUPATEN BANDUNG</div>
-        <div style="font-size:13px; font-weight:bold; color:#1e3a5f;">RUMAH SAKIT UMUM DAERAH OTO ISKANDAR DI NATA</div>
-        <div style="font-size:8px; color:#555;">Jl. Raya Soreang KM 17 Soreang, Kab. Bandung 40912</div>
-    </div>
-    <div class="kop-logo-right">
-        @if(!empty($logoRsud))
-        <img src="{{ $logoRsud }}" style="width:48px; height:48px; object-fit:contain;">
-        @endif
-    </div>
-</div>
+{{-- KOP SURAT (logo Kab. Bandung kiri, logo RSUD kanan) --}}
+<div class="kop-wrap">@include('pdf.partials.kop')</div>
 
 {{-- JUDUL --}}
 <h1>LAPORAN KELUHAN MASYARAKAT</h1>
@@ -119,29 +102,29 @@
 <table>
     <thead>
         <tr>
-            <th style="width:22px;">No</th>
-            <th style="width:90px;">Nomor Keluhan</th>
-            <th style="width:55px;">Tanggal</th>
-            <th style="width:75px;">Nama Pelapor</th>
-            <th style="width:65px;">Sumber</th>
-            <th style="width:60px;">Kategori</th>
+            <th style="width:16px;">No</th>
+            <th style="width:84px;">Nomor Keluhan</th>
+            <th style="width:44px;">Tanggal</th>
+            <th style="width:58px;">Nama Pelapor</th>
+            <th style="width:50px;">Sumber</th>
+            <th style="width:46px;">Kategori</th>
             <th>Deskripsi Keluhan</th>
-            <th style="width:90px;">Bidang Tujuan</th>
-            <th style="width:55px;">Status</th>
-            <th style="width:45px;">Prioritas</th>
+            <th style="width:70px;">Bidang Tujuan</th>
+            <th style="width:46px;">Status</th>
+            <th style="width:40px;">Prioritas</th>
         </tr>
     </thead>
     <tbody>
         @foreach($complaints as $i => $complaint)
         <tr>
             <td style="text-align:center;">{{ $i + 1 }}</td>
-            <td style="font-family:monospace; font-size:7.5px;">{{ $complaint->complaint_number }}</td>
+            <td style="font-family:monospace; font-size:7px; white-space:nowrap;">{{ $complaint->complaint_number }}</td>
             <td>{{ $complaint->created_at->format('d/m/Y') }}</td>
-            <td>{{ \Str::limit($complaint->reporter_name, 18) }}</td>
-            <td>{{ \Str::limit($complaint->source_label, 15) }}</td>
+            <td>{{ \Str::limit($complaint->reporter_name, 40) }}</td>
+            <td>{{ \Str::limit($complaint->source_label, 40) }}</td>
             <td>{{ \Str::limit(ucfirst($complaint->complaint_type ?? '-'), 15) }}</td>
             <td>{{ \Str::limit($complaint->complaint_description, 70) }}</td>
-            <td>{{ \Str::limit($complaint->assignedToDepartment->name ?? 'Belum Diteruskan', 22) }}</td>
+            <td>{{ \Str::limit($complaint->assignedToDepartment->name ?? 'Belum Diteruskan', 60) }}</td>
             <td>
                 <span class="badge badge-{{ $complaint->status }}">
                     {{ match($complaint->status) {
