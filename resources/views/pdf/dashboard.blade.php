@@ -16,8 +16,8 @@
         .doc-footer .pagenum:before { content: counter(page); }
 
         h1 { font-size: 13px; text-align: center; text-transform: uppercase; color: #1e3a5f; margin: 12px 0 2px; letter-spacing: .3px; }
-        .subtitle { text-align: center; font-size: 9.5px; color: #555; margin-bottom: 2px; }
-        .printed { text-align: center; font-size: 8px; color: #888; margin-bottom: 12px; }
+        .subtitle { text-align: center; font-size: 9.5px; color: #555; margin-bottom: 12px; }
+        .kop-spacer { height: 70px; }
 
         .section-title {
             font-size: 10.5px; font-weight: bold; color: #1e3a5f;
@@ -80,11 +80,11 @@
     </table>
 </div>
 
-@include('pdf.partials.kop')
+{{-- Ruang kosong pengganti KOP surat (kertas cetak sudah memiliki KOP bawaan) --}}
+<div class="kop-spacer"></div>
 
 <h1>Rekapitulasi Dashboard SIPEKA</h1>
 <div class="subtitle">Sistem Pelaporan Keluhan Pelanggan &mdash; Periode {{ $period }}</div>
-<div class="printed">Dicetak pada {{ now()->format('d/m/Y H:i') }} oleh {{ $printedBy }}</div>
 
 {{-- RINGKASAN --}}
 <div class="section-title">Ringkasan Keluhan</div>
