@@ -77,7 +77,7 @@
                 <div class="text-xs text-blue-200 mb-1">Login sebagai:</div>
                 <div class="font-semibold text-sm truncate">{{ Auth::user()->name }}</div>
                 <div class="text-xs text-blue-300 mt-1">
-                    <span class="bg-blue-600 px-2 py-0.5 rounded-full">{{ Auth::user()->role->name ?? 'Staff' }}</span>
+                    <span class="inline-block bg-blue-600 px-2 py-0.5 rounded-full whitespace-nowrap max-w-full truncate">{{ Auth::user()->role->name ?? 'Staff' }}</span>
                 </div>
                 @if(Auth::user()->department)
                 <div class="text-xs text-blue-300 mt-1 truncate">{{ Auth::user()->department->name }}</div>
@@ -146,15 +146,20 @@
                 </div>
 
                 @if(Auth::user()->hasPermission('*'))
-                <a href="/admin/users"
-                   class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm">
+                <a href="{{ route('sipeka.admin.users.index') }}"
+                   class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm {{ request()->routeIs('sipeka.admin.users.*') ? 'active' : '' }}">
                     <i class="fas fa-users-cog w-5"></i>
                     <span>Manajemen Pengguna</span>
                 </a>
-                <a href="/admin/departments"
-                   class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm">
+                <a href="{{ route('sipeka.admin.departments.index') }}"
+                   class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm {{ request()->routeIs('sipeka.admin.departments.*') ? 'active' : '' }}">
                     <i class="fas fa-building w-5"></i>
                     <span>Data Bidang/Unit</span>
+                </a>
+                <a href="{{ route('sipeka.admin.roles.index') }}"
+                   class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm {{ request()->routeIs('sipeka.admin.roles.*') ? 'active' : '' }}">
+                    <i class="fas fa-user-shield w-5"></i>
+                    <span>Role &amp; Hak Akses</span>
                 </a>
                 @endif
 

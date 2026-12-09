@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ComplaintPdfController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\Sipeka\AdminController;
 use App\Http\Controllers\Sipeka\SipekaController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Department;
@@ -60,4 +61,31 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan/bulanan/export', [ReportController::class, 'exportMonthlyPdf'])->name('reports.monthly.export');
     Route::get('/laporan/departemen/{department}', [ReportController::class, 'departmentPage'])->name('reports.department');
     Route::get('/laporan/departemen/{department}/export', [ReportController::class, 'exportDepartmentPdf'])->name('reports.department.export');
+
+    // Pengaturan Admin (Super Admin — tetap di tampilan SIPEKA, bukan Filament)
+    Route::prefix('admin')->name('sipeka.admin.')->group(function () {
+        // Users
+        Route::get('/users', [AdminController::class, 'usersIndex'])->name('users.index');
+        Route::get('/users/create', [AdminController::class, 'usersCreate'])->name('users.create');
+        Route::post('/users', [AdminController::class, 'usersStore'])->name('users.store');
+        Route::get('/users/{user}/edit', [AdminController::class, 'usersEdit'])->name('users.edit');
+        Route::put('/users/{user}', [AdminController::class, 'usersUpdate'])->name('users.update');
+        Route::delete('/users/{user}', [AdminController::class, 'usersDestroy'])->name('users.destroy');
+
+        // Departments
+        Route::get('/departments', [AdminController::class, 'departmentsIndex'])->name('departments.index');
+        Route::get('/departments/create', [AdminController::class, 'departmentsCreate'])->name('departments.create');
+        Route::post('/departments', [AdminController::class, 'departmentsStore'])->name('departments.store');
+        Route::get('/departments/{department}/edit', [AdminController::class, 'departmentsEdit'])->name('departments.edit');
+        Route::put('/departments/{department}', [AdminController::class, 'departmentsUpdate'])->name('departments.update');
+        Route::delete('/departments/{department}', [AdminController::class, 'departmentsDestroy'])->name('departments.destroy');
+
+        // Roles
+        Route::get('/roles', [AdminController::class, 'rolesIndex'])->name('roles.index');
+        Route::get('/roles/create', [AdminController::class, 'rolesCreate'])->name('roles.create');
+        Route::post('/roles', [AdminController::class, 'rolesStore'])->name('roles.store');
+        Route::get('/roles/{role}/edit', [AdminController::class, 'rolesEdit'])->name('roles.edit');
+        Route::put('/roles/{role}', [AdminController::class, 'rolesUpdate'])->name('roles.update');
+        Route::delete('/roles/{role}', [AdminController::class, 'rolesDestroy'])->name('roles.destroy');
+    });
 });
