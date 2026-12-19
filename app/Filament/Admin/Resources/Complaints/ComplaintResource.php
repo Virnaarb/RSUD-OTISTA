@@ -64,7 +64,7 @@ class ComplaintResource extends Resource
             Section::make('Data Pelapor')
                 ->schema([
                     TextInput::make('reporter_name')->label('Nama Pelapor')->required(),
-                    TextInput::make('reporter_phone')->label('No. HP')->tel(),
+                    TextInput::make('reporter_phone')->label('No. HP')->tel()->required(),
                     TextInput::make('reporter_username')->label('Username'),
                     TextInput::make('reporter_nik')->label('NIK'),
                     DatePicker::make('reporter_birth_date')->label('Tanggal Lahir'),
